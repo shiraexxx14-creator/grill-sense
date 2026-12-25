@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141515">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grill Sense">
+<title>Grill Sense</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="yk">
+  <header class="mast">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 52 52" width="50" height="50" fill="none">
+        <circle cx="26" cy="26" r="23" stroke="#ff915a" stroke-width="3"/>
+        <g stroke="#ffbc87" stroke-width="2.6" stroke-linecap="round" transform="rotate(-40 26 26)">
+          <path d="M14 17h24M11 26h30M14 35h24M17 14v24m9-27v30m9-27v24"/>
+        </g>
+      </svg>
+      <div><h1>Grill Sense</h1><p>焼肉タイマーと焼き色の記録</p></div>
+    </div>
+    <label class="check"><input type="checkbox" id="f-snd"> 合図を音で知らせる</label>
+  </header>
+  <p class="safety"><strong>中心温度は測定できません。</strong>時間や表面の色だけで食べられるかは判断できません。中心温度計を使い、十分に加熱してください。</p>
+  <section class="panel add">
+    <div class="line"><h2>肉を登録</h2><span id="o-req"></span></div>
+    <div class="types" id="types" role="group" aria-label="肉の種類"></div>
+    <div class="cols">
+      <div>
+        <div class="field-title">部位・品目</div>
+        <div id="parts" class="choices" role="group" aria-label="部位・品目"></div>
+        <label id="custom-row" hidden>名前 <input id="custom" type="text" maxlength="30" placeholder="例　鴨むね肉" required></label>
+      </div>
+      <div>
+        <label class="line" for="f-th">厚さ <output id="o-th"></output></label>
+        <input type="range" id="f-th" min="1" max="80" step="1" value="5">
+        <label class="line" for="f-temp">網の温度（設定値）<output id="o-temp"></output></label>
+        <input type="range" id="f-temp" min="150" max="320" step="5" value="250">
+        <div id="heats" class="choices" role="group" aria-label="火力の例"></div>
+      </div>
+    </div>
+    <div class="timer-settings">
+      <div class="line">
+        <div class="choices" id="modes" role="group" aria-label="時間の計り方"></div>
+        <label>味付け <select id="flavor"><option>未指定</option><option>なし</option><option>塩</option><option>タレ</option><option>スパイス</option><option>その他</option></select></label>
+      </div>
+      <div id="notify-opts" class="row" hidden>
+        <span id="target-title">確認の合図</span>
+        <label><input id="t-min" type="number" min="0" max="180" step="1" value="0" required aria-label="通知までの分"> 分</label>
+        <label><input id="t-sec" type="number" min="0" max="59" step="1" value="0" required aria-label="通知までの秒"> 秒</label>
+        <label id="ref-th-row" hidden>基準の厚さ <input id="ref-th" type="number" min="1" max="80" step="1" value="5" required> mm</label>
+        <button id="old-ref" hidden>旧版の仮値を入力</button>
+        <label class="check"><input type="checkbox" id="mid-reminder"> 半分の時点でも通知</label>
+      </div>
+      <p id="mode-hint" class="hint"></p>
+    </div>
+    <div class="line end">
+      <div class="row">
+        <span>すでに焼いた時間</span>
+        <label><input type="number" id="f-min" aria-label="経過分" min="0" max="180" step="1" value="0" required> 分</label>
+        <label><input type="number" id="f-sec" aria-label="経過秒" min="0" max="59" step="1" value="0" required> 秒</label>
+      </div>
+      <button class="go" id="f-add">＋ 網にのせる</button>
+    </div>
+    <p id="persist" role="status" hidden></p>
+  </section>
+  <div class="cols boards">
+    <section class="panel">
+      <div class="line"><h2>網の上</h2><small id="count"></small></div>
+      <div id="list" class="row" aria-label="肉の一覧"></div>
+      <div id="detail" hidden>
+        <div class="line"><h3 id="d-name"></h3><span id="d-meta"></span></div>
+        <div id="d-big" role="status"></div>
+        <div id="d-cue"></div>
+        <p class="hint" id="d-tip"></p>
+        <div class="bar" id="d-bar" aria-hidden="true"><i id="d-fill"></i><div id="d-marks"></div></div>
+        <div class="nums"><div>経過時間<b id="d-el"></b></div><div><span id="d-nl"></span><b id="d-nx"></b></div></div>
+        <div class="surface"><b>表面の推定</b><span id="d-c"></span></div>
+        <div class="row">
+          <button id="d-flip" class="go">裏返した</button><button id="d-run"></button>
+          <button id="d-m10">−10秒</button><button id="d-p10">＋10秒</button>
+        </div>
+        <label for="d-temp" class="line">この肉の位置の網温度 <output id="d-to"></output></label>
+        <input type="range" id="d-temp" min="150" max="320" step="5">
+        <div class="row">
+          <button id="d-unlink">枠の接続を外す</button>
+          <button id="d-off" class="warn">網から下ろす</button>
+        </div>
+      </div>
+      <div id="empty"><strong>タイマーを始めるには</strong><p>肉の種類と部位を選び、「網にのせる」を押します。肉ごとに時間を計れます。</p></div>
+    </section>
+    <section class="panel camera">
+      <div class="line"><h2>カメラ</h2><small>画像は端末内だけで処理</small></div>
+      <div id="cam-stage" class="stage">
+        <video id="cam-video" playsinline muted hidden></video>
+        <img id="cam-img" alt="確認用の画像" hidden>
+        <canvas id="cam-ov" aria-label="登録した肉に対応する枠をタップ"></canvas>
+        <div id="cam-empty"><svg width="68" height="52" viewBox="0 0 68 52" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 4H4v11m49-11h11v11M4 37v11h11m49-11v11H53"/><circle cx="34" cy="26" r="13"/><circle cx="34" cy="26" r="5"/></svg>カメラまたは見本画像で確認</div>
+      </div>
+      <p id="cam-status" role="status">カメラは停止中です</p>
+      <div class="row">
+        <button id="cam-start" class="go">カメラを起動</button><button id="cam-stop" class="warn">停止・切断</button>
+        <button id="cam-sample">見本画像</button>
+        <label class="filebtn">画像・動画を選択<input type="file" id="cam-file" accept="image/*,video/*"></label>
+      </div>
+      <p class="hint">AIは表面の焼き色を推定します。肉の種類と部位は手動で設定します。ライブ映像では「網の上」で肉を選んでから、対応する枠をタップしてください。見本・ファイルは表示テスト専用です。</p>
+      <p class="hint">画像は外部に送信しません。カメラ・動画は約1秒おき、静止画は1回判定します。初回だけAIの読み込みに時間がかかります。停止してもタイマーは進みます。スコアは画像の分類に関する値です。</p>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="line"><h2>測定メモ <small>任意</small></h2><button id="export" disabled>CSVを保存</button></div>
+    <p class="hint">選択中の肉の種類・部位、調理条件、経過時間、表面の推定を保存できます。中心温度は温度計で測った場合だけ入力してください。再読み込み前にCSVを保存してください。</p>
+    <div class="row"><span id="log-name">肉を選択</span><label>中心温度 <input id="core" type="number" min="-50" max="200" step="0.1" placeholder="任意"> ℃</label><button id="record" disabled>記録する</button></div>
+    <p id="log-status" role="status">記録 0件</p><div id="recent"></div>
+  </section>
+  <details class="panel"><summary>時間の計り方と記録について</summary>
+    <p class="hint">「経過のみ」はストップウォッチです。「時間を指定」は入力した時間で確認の合図を出します。どちらも厚さと網の温度は記録用です。</p>
+    <p class="hint">「厚さ・温度で補正」は実験用です。自分で入力した網250℃の基準秒数を、190 ÷ max(網温度 − 60, 40) × (厚さ ÷ 基準の厚さ) の1.5乗で補正します。係数と旧版の仮値は未検証です。網温度の変更は変更後の進捗だけに反映します。</p>
+    <p class="hint">合図は状態を確認するためのものです。表面や経過時間から肉の中心温度や安全性はわかりません。加熱状態は中心温度計で確認してください。</p>
+  </details>
+  <details class="panel"><summary>使用しているAIとライブラリ</summary>
+    <p class="hint">AIモデルと見本画像　<a href="https://github.com/TaiweiCiou1102/YakinikuAI">YakinikuAI</a>（TaiweiCiou1102）。モデルは Ultralytics YOLO11n をもとに学習されたもので、ファイルには AGPL-3.0 と記録されています。このサイトには置かず、作者の公開元から直接読み込みます。</p>
+    <p class="hint">AIの実行　<a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a>（Microsoft、MIT License）</p>
+    <p class="hint" id="source-row" hidden><a id="source-link">このアプリのソースコード</a></p>
+  </details>
+</div>
+<script src="parts.js"></script>
+<script src="app.js"></script>
+<script src="backend_browser.js"></script>
+<script src="camera.js"></script>
+<script src="mobile.js"></script>
+</body>
+</html>

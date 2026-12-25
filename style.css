@@ -1,0 +1,128 @@
+/* 狭い画面では縦1列。カメラ枠の寸法は camera.js が映像に合わせる。 */
+:root{color-scheme:dark;--bg:#141515;--card:#202223;--edge:#393c3c;--ink:#fcf7ee;--muted:#bebfbb;--hot:#ff955d;--warn:#ffb59e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans JP","Yu Gothic",system-ui,sans-serif}
+.yk{max-width:1220px;margin:auto;padding:clamp(12px,2.4vw,30px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(21px,3vw,29px);font-weight:800;line-height:1.4}
+h2{font-size:19px;line-height:1.4}
+h3{font-size:17px}
+small,.hint,.mast p,.check,#d-meta,#persist,#log-status,#cam-status{font-size:13px;color:var(--muted)}
+.line,.brand,.mast,.row,.check,.choices,.surface{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brand{flex-wrap:nowrap;gap:12px}
+.brand svg{flex:none}
+.mast,.line,.surface{justify-content:space-between}
+.mast{margin-bottom:18px}
+.safety{padding:12px 16px;color:#ffdec7;background:#35271e;border-left:4px solid var(--hot);border-radius:4px 12px 12px 4px;font-size:14px}
+.safety strong{color:#ffab79}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:clamp(14px,2vw,23px);margin-top:16px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.add .cols{margin-top:13px;gap:14px 30px}
+.boards{align-items:start}
+.choices{gap:6px}
+.add .cols>div{display:flex;flex-direction:column}
+.add .choices{flex:1;align-content:start}
+label.line,.end,#recent,.surface{margin-top:14px}
+label.line,.end,.surface,#log-name{font-size:14px}
+.end{border-top:1px solid var(--edge);padding-top:15px}
+#o-req,output{color:#ffbb94;font-weight:600;font-size:14px}
+input,button{font:inherit}
+button,.filebtn{cursor:pointer;color:var(--ink);background:#303333;border:1px solid #505353;border-radius:11px;min-height:41px;padding:8px 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.filebtn:hover{border-color:#ffbb94}
+button:disabled{opacity:.48;cursor:default}
+.choices button{padding:6px 12px;min-height:37px;font-size:13.5px}
+button[aria-pressed=true]{background:#432d22;border-color:#fc985f;color:#ffc6a5}
+button.go{color:#24150a;background:var(--hot);border-color:transparent;font-weight:800}
+button.go:hover{background:#ffb183}
+button.warn{background:transparent;color:var(--warn);border-color:#845745}
+.filebtn{position:relative}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+:focus-visible,.filebtn:focus-within{outline:2px solid #8dcaff;outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--hot);margin:3px 0 0;height:25px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--hot);margin:0}
+input[type=number]{width:5.2em;background:#161919;color:var(--ink);border:1px solid #5a5b5c;padding:6px 8px;border-radius:9px}
+#core{width:6em}
+#empty{display:grid;align-content:center;justify-items:center;min-height:213px;border:1px dashed #454c4c;color:var(--muted);border-radius:13px;text-align:center;margin-top:18px;padding:23px}
+#empty strong{color:var(--ink);font-size:17px;margin-bottom:7px}
+#empty p{max-width:27em;font-size:14px}
+.chip{flex-direction:column;align-items:start;margin-top:12px}
+.chip small{font-weight:400;color:inherit;font-size:12px}
+#detail{margin-top:15px;border-top:1px solid var(--edge);padding-top:15px}
+#d-big{font-size:clamp(24px,3.4vw,35px);font-weight:800;margin:8px 0 2px;line-height:1.4}
+.attention,#d-c.over{color:#ffac84}
+#d-c.raw{color:#81c1ff}
+#d-c.done{color:#ffd88f}
+#d-cue,#recent,#cam-status{font-size:14px;color:#dad8d3}
+.bar{position:relative;margin:15px 0;background:#484e4d;height:10px;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hot)}
+.bar u{position:absolute;top:0;height:100%;width:2px;background:var(--ink)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums div{padding:9px 13px;border-radius:12px;background:#151818;font-size:13px;color:var(--muted)}
+.nums b{display:block;font-size:clamp(23px,3vw,30px);line-height:1.4;color:var(--ink)}
+.surface{margin:14px 0;padding:9px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+#d-temp{margin-bottom:8px}
+.stage{position:relative;display:grid;place-items:center;min-height:220px;overflow:hidden;border-radius:13px;background:#111313;margin-top:15px;border:1px solid #393c3c}
+.stage video,.stage img{width:auto;max-width:100%;max-height:500px;height:auto;display:block}
+#cam-empty{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:10px;color:#adaeaa;background:radial-gradient(ellipse at center,#262a29,transparent 80%);font-size:14px}
+#cam-empty svg{color:#df9469}
+#cam-ov{position:absolute;top:0;left:0;width:100%;height:100%}
+#cam-status,#log-status,.hint,#persist{margin:10px 0}
+#log-status{margin-bottom:0}
+#recent:empty{margin:0}
+summary{cursor:pointer;font-weight:600}
+#ref>div{display:grid;align-items:center;gap:10px;grid-template-columns:11em minmax(0,1fr) 3.3em;font-size:14px;margin-top:7px}
+#ref i{background:var(--hot);height:6px;border-radius:4px}
+#ref b{text-align:right}
+@media(max-width:850px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .boards{gap:0}
+  .brand svg{height:39px;width:39px}
+}
+@media(max-width:480px){
+  .brand p{font-size:12px}
+  .brand{gap:9px}
+  .end>button{width:100%}
+  button,.filebtn{padding:8px 10px}
+  .choices button{padding:6px 9px}
+  .end .row>span{width:100%}
+  .row{gap:7px}
+  #ref>div{font-size:12px}
+}
+/* 肉種の切替、確認時刻、測定条件 */
+.types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#151717;border-radius:13px;padding:5px;margin:15px 0}
+.types button{font-size:15px;padding:7px 4px;background:none;border-color:transparent;color:var(--muted)}
+.types button[aria-pressed=true]{color:#24140a;background:#ffa068}
+.field-title,.add label{color:var(--muted);font-size:14px}
+.field-title{margin-bottom:8px}
+.add .choices{flex:none}
+.add .cols>div>label:first-child{margin-top:0}
+#custom-row,#notify-opts,#heats{margin-top:10px}
+#custom,select{color:var(--ink);background:#161919;border:1px solid #5a5b5c;padding:7px 9px;border-radius:9px;font:inherit}
+#custom{max-width:80%}
+.timer-settings{margin-top:17px;padding-top:16px;border-top:1px solid var(--edge)}
+#mode-hint{margin-bottom:0}
+.chip{max-width:100%;overflow-wrap:anywhere;text-align:left}
+#d-name,#log-name{overflow-wrap:anywhere}
+#heats button{font-size:12px;padding:5px 8px;min-height:32px}
+#notify-opts span{font-size:14px}
+#list{row-gap:0}
+@media(max-width:480px){.types{gap:1px;padding:3px}.types button{font-size:13px;padding:5px 1px}#modes button{font-size:12px;padding:6px 8px}#o-req{font-size:13px}}
+
+/* スマホ向け：カメラ → 網の上 → 肉を登録 の順に並べ、指で押しやすくする */
+body{-webkit-text-size-adjust:100%;touch-action:manipulation}
+.yk{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+@media(max-width:850px){
+  .yk{display:flex;flex-direction:column}
+  .yk>*{order:3}
+  .yk>.mast{order:0}
+  .yk>.safety{order:1}
+  .yk>.boards{order:2}
+  .boards>.camera{order:-1}
+  button,.filebtn,.choices button,#heats button,#modes button,.types button{min-height:44px}
+  input[type=number],input[type=text],select{font-size:16px!important;min-height:44px}
+  input[type=range]{height:36px}
+  input[type=checkbox]{width:22px;height:22px}
+  .stage video,.stage img{max-height:60vh}
+}
+a{color:#ffbb94}
